@@ -252,9 +252,9 @@ Second, as noted above, algorithm capsules are the location within proof graphs 
 
 *Gödel Completeness Theorem* (15 nodes, 15 edges) — proof graph pilot; dependency structure of the completeness argument; one algorithm capsule.
 
-*Gödel First Incompleteness Theorem* (14 nodes, 13 edges) — proof graph pilot; the diagonal lemma appears as an algorithm capsule, making this the first algorithm/proof pair in the corpus where the same mathematical content appears in both the algorithm and proof graph categories.
+*Gödel First Incompleteness Theorem* (15 nodes, 17 edges) — proof graph pilot; the diagonal lemma appears as an algorithm capsule at a structural waist, with reductio edges feeding a contradiction hub; one temporary assumption; paired with the Gödel Numbering algorithm flowchart as the corpus's first algorithm/proof pair for the same content.
 
-*Kirby–Paris/Goodstein Independence Result* (10 nodes, 9 edges) — frontier entry; two-level proof structure flagged for additional validation.
+*Kirby–Paris/Goodstein Independence Result* (11 nodes, 14 edges) — frontier entry; merge topology separating object-level termination from meta-level independence; one algorithm capsule at the waist.
 
 The three graph types differ not only in their node vocabularies but in the characteristic shapes they produce — topological signatures that are the subject of §4.
 
@@ -498,14 +498,14 @@ Table 1 gives exact node, edge, and algorithm capsule counts for all eight proof
 | Pythagorean Theorem | 33 | 39 | 2 | 0 | — |
 | Infinitely Many Primes | 14 | 17 | 1 | 1 | — |
 | Fundamental Theorem of Arithmetic | 27 | 34 | 2 | 1 | — |
-| Kirby–Paris / Goodstein | 10 | 9 | 1 | 0 | yes |
+| Kirby–Paris / Goodstein | 11 | 14 | 1 | 0 | yes |
 | Cantor Diagonal Proofs | 42 | 50 | 1 | 0 | — |
 | Gödel Completeness | 15 | 15 | 1 | 0 | — |
-| Gödel First Incompleteness | 14 | 13 | 1 | 0 | — |
-| **Totals** | **196** | **225** | **10** | **2** | |
-| **Averages** | **24.5** | **28.1** | **1.25** | **0.25** | |
+| Gödel First Incompleteness | 15 | 17 | 1 | 1 | — |
+| **Totals** | **198** | **234** | **10** | **3** | |
+| **Averages** | **24.8** | **29.3** | **1.25** | **0.38** | |
 
-All eight proof graph entries contain at least one algorithm capsule. Within the Euclid Book I bundle, only proposition I.1 contributes a capsule — I.4 and I.5 carry individual construction nodes rather than capsules — as discussed in §6.1. The average of 24.5 nodes and 28.1 edges per proof graph is roughly double the typical algorithmic flowchart in the same manifest, reflecting the higher inferential overhead of justification relative to procedure.
+All eight proof graph entries contain at least one algorithm capsule. Within the Euclid Book I bundle, only proposition I.1 contributes a capsule — I.4 and I.5 carry individual construction nodes rather than capsules — as discussed in §6.1. The average of 24.8 nodes and 29.3 edges per proof graph is roughly double the typical algorithmic flowchart in the same manifest, reflecting the higher inferential overhead of justification relative to procedure.
 
 ### 5.4 Live Database
 
@@ -575,9 +575,93 @@ flowchart TD
 
 *Figure 8: Cantor's diagonal argument for the uncountability of the reals in (0,1), rendered as a proof graph (from the Cantor Diagonal Proofs entry in the Mathematics Database). The algorithm capsule (the anti-diagonal digit procedure) is the structural core: assumptions and constructions feed it, assertions flow from it, and the argument terminates at the contradiction hub. Colors follow the GLMP 6-color role scheme: Red = source/contradiction, Yellow = assumption/construction, Green = assertion/algorithm capsule, Light blue = inference, Violet = conclusion.*
 
-This is what diagonalization *looks like* under the proof graph representation, and the shape is visibly different from the other proof shapes in the corpus. Two features mark the family at a glance. First, the construction narrows to a waist at the algorithm capsule: everything the proof builds funnels through the diagonal procedure before any assertion can be made, in contrast to the chain topology of algebraic proofs (§4.3), which has no procedural bottleneck at all. Second, the assumption node throws a long edge that bypasses the entire construction and lands directly on the contradiction node — the visual trace of self-reference, in which the assumed enumeration is confronted with an object built from that very enumeration. Neither feature is apparent from the prose of the proof; both are immediate in the picture. This is the sense in which the representation itself is a finding: diagonal proofs do not merely *work* differently from other proofs — under this representation, they *look* different.
+This is what **contradiction-forming diagonalization** looks like under the proof graph representation: visibly different from the **chain topology** of algebraic proofs (§4.3) and from the earlier linear renderings of Gödel and Goodstein in the database. Two features mark Cantor- and Gödel-type entries at a glance. First, the construction narrows to a **waist** at the algorithm capsule: everything the proof builds funnels through the diagonal procedure before any assertion can be made, in contrast to the chain topology of algebraic proofs, which has no procedural bottleneck at all. Second, in reductio-style members of the family, an assumption node throws a **long bypass edge** that meets the argument at the contradiction hub — in Cantor, the assumed complete enumeration confronted with the anti-diagonal object (`AL → CT` in Figure 8); in Gödel, the temporary assumption that *T* proves *G*, together with edges from the diagonal capsule and from the fixed-point equivalence, all feeding a single contradiction node (Figure 9). Neither feature is apparent from the prose of the proof; both are immediate in the picture.
 
-All three capsules have the same logical role: they construct an object with a property that generates the proof's central tension, whether contradiction, unprovability, or independence. The proof graph representation makes this family resemblance visible and measurable. All three entries share a common topological signature: a dense algorithm capsule node with high out-degree feeding into an assertion chain that terminates either at a contradiction node (Cantor, Gödel) or a meta-level independence node (Kirby–Paris). This signature is not accessible from prose descriptions of the three proofs, which present them as belonging to different mathematical domains — set theory, mathematical logic, and combinatorics respectively.
+```mermaid
+flowchart TD
+  T["Target: Gödel first incompleteness for consistent recursive T extending PA"]
+  G["Given: arithmetization of syntax in T"]
+  A["Assumption: T is consistent and strong enough for representability"]
+  L1["Lemma: provability predicate Bew is Sigma1 definable"]
+  R["Assertion: recursive sets are representable in T"]
+  N["Construction: fix Gödel numbering of terms formulas and proofs"]
+  DL["Construction: diagonal lemma yields fixed-point schema"]
+  P["Algorithm capsule: build G by primitive recursive self-substitution on Bew negation code"]
+  E["Assertion: G is equivalent in T to formal unprovability of G"]
+  F["Assertion: if T proves G then standard arithmetic is inconsistent with truth of G"]
+  TP["Assumption: T proves G"]
+  Q["Contradiction: T consistency forbids T proving G"]
+  DS["Inference: discharge reductio — G is not provable in T"]
+  W["Assertion: under soundness G holds in the standard model"]
+  K["Conclusion: T cannot decide every arithmetic sentence"]
+  T --> G
+  T --> A
+  G --> L1 --> R --> N --> DL --> P
+  P --> E
+  A --> F
+  E --> F
+  TP --> Q
+  P --> Q
+  E --> Q
+  F --> Q
+  Q --> DS --> W --> K
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef lightblue fill:#74c0fc,color:#1e1e1e,stroke:#4dabf7
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class T,G,L1 red
+  class A,TP,N,DL yellow
+  class P,R,E,F,W green
+  class Q red
+  class DS lightblue
+  class K violet
+```
+
+*Figure 9: Gödel First Incompleteness proof graph (Mathematics Database entry). The diagonal self-substitution capsule is the waist; temporary assumption `TP`, the fixed-point equivalence `E`, and the capsule output `P` all feed the contradiction hub before discharge. Colors follow the GLMP 6-color role scheme as in Figure 8.*
+
+The Kirby–Paris/Goodstein entry shares the capsule waist but not the reductio bypass. Its tension is independence rather than contradiction: the graph uses a **merge topology** (§4.3) in which an object-level termination path — hereditary expansion, Goodstein-step capsule, ordinal descent — runs in parallel with a meta-level Kirby–Paris inference. A long edge from the central assertion (every Goodstein sequence reaches zero) directly to that meta-level node marks the **independence gap**: the statement whose truth the ordinal argument establishes is the same statement Peano Arithmetic cannot prove (Figure 10). The graph is still visibly non-chain — wider, with converging branches — but its second signature feature is merge-and-gap rather than assumption-to-contradiction. The entry remains flagged `frontier` because object-level and meta-level scopes are approximated in a single graph rather than nested subgraphs.
+
+```mermaid
+flowchart TD
+  TG["Target: Goodstein theorem is independent of PA yet true in N"]
+  HG["Given: Goodstein game on hereditary base-k numerals"]
+  PA["Assumption: Peano Arithmetic is the base formal system"]
+  AG["Assertion: every Goodstein sequence reaches zero"]
+  BG["Construction: hereditary base-k expansion at each stage"]
+  SG["Algorithm capsule: reweight bases subtract one and rewrite"]
+  OG["Construction: attach countable ordinal below epsilon zero to each term"]
+  WG["Lemma: each Goodstein step strictly lowers the ordinal"]
+  TG0["Assertion: well-founded descent forces termination in strong systems"]
+  MG["Inference: meta-level Kirby-Paris show this termination is not PA-provable"]
+  CG["Conclusion: independence of Goodstein from PA"]
+  TG --> HG
+  TG --> PA
+  HG --> AG
+  AG --> BG
+  HG --> BG
+  BG --> SG --> OG --> WG --> TG0
+  AG --> MG
+  PA --> MG
+  TG0 --> MG
+  TG0 --> CG
+  MG --> CG
+  classDef red fill:#ff6b6b,color:#1e1e1e,stroke:#c0392b
+  classDef yellow fill:#ffd43b,color:#1e1e1e,stroke:#f59f00
+  classDef green fill:#51cf66,color:#1e1e1e,stroke:#40c057
+  classDef lightblue fill:#74c0fc,color:#1e1e1e,stroke:#4dabf7
+  classDef violet fill:#b197fc,color:#1e1e1e,stroke:#9775fa
+  class TG,HG,WG red
+  class PA,BG,OG yellow
+  class SG green
+  class AG,TG0 green
+  class MG lightblue
+  class CG violet
+```
+
+*Figure 10: Kirby–Paris/Goodstein independence proof graph (Mathematics Database entry, frontier). Object-level termination flows through the Goodstein-step capsule; the long edge `AG → MG` marks the independence gap; object-level and meta-level branches merge at the conclusion. Colors follow the GLMP 6-color role scheme as in Figure 8.*
+
+All three capsules have the same logical role: they construct an object or sentence whose properties generate the proof's central tension — contradiction and unprovability in Cantor and Gödel, termination and unprovability-in-PA in Goodstein. The proof graph representation makes this family resemblance visible and measurable. What the three entries share is the capsule waist; what distinguishes subtypes within the family is how tension resolves at the graph's downstream end — contradiction hub (Cantor, Gödel), merge into independence (Kirby–Paris). This layered signature is not accessible from prose descriptions of the three proofs, which present them as belonging to different mathematical domains — set theory, mathematical logic, and combinatorics respectively.
 
 The Gödel Numbering algorithm — included in the corpus as a standalone algorithmic flowchart — serves as the explicit capsule twin to the First Incompleteness proof graph, making this the first algorithm/proof pair in the corpus where the same mathematical content appears in both categories. This pairing directly supports the claim in §1.2: placing proofs and algorithms in a common representational space reveals structural relationships invisible when the two object types are represented separately.
 
@@ -589,7 +673,7 @@ Within the Euclid Book I bundle, the fact that only proposition I.1 contributes 
 
 ### 6.2 Structural Complexity Comparison
 
-The database's quantitative metadata enables direct complexity comparison across mathematical objects that are not usually compared. Using the exact figures from Table 1, the eight proof graph entries average 24.5 nodes and 28.1 edges — roughly double the typical algorithmic flowchart in the same manifest. Individual proof graphs range from 10 nodes and 9 edges (Kirby–Paris/Goodstein, frontier) to 42 nodes and 50 edges (Cantor Diagonal Proofs bundle).
+The database's quantitative metadata enables direct complexity comparison across mathematical objects that are not usually compared. Using the exact figures from Table 1, the eight proof graph entries average 24.8 nodes and 29.3 edges — roughly double the typical algorithmic flowchart in the same manifest. Individual proof graphs range from 11 nodes and 14 edges (Kirby–Paris/Goodstein, frontier) to 42 nodes and 50 edges (Cantor Diagonal Proofs bundle).
 
 Three structural observations follow from the corpus metadata:
 
@@ -597,7 +681,7 @@ Three structural observations follow from the corpus metadata:
 
 **Proof graphs differ in complexity from axiomatic dependency graphs of related content.** Axiomatic charts in the broader database (e.g., Peano Arithmetic, ZFC) vary in depth-to-breadth ratio; proof graphs for the same domain allocate complexity differently, with higher inferential overhead reflected in node and edge counts.
 
-**Proof-by-contradiction graphs have a distinctive topology.** A single contradiction node with high in-degree, preceded by a dense assumption and inference subgraph, followed by a minimal conclusion arc. This contradiction hub topology is visible in the Cantor, Gödel, and Infinitely Many Primes entries and is one of the topological signatures identified in §4.3.
+**Proof-by-contradiction graphs have a distinctive topology.** A single contradiction node with high in-degree, preceded by a dense assumption and inference subgraph, followed by a minimal conclusion arc. This contradiction hub topology is visible in the Cantor and Gödel First Incompleteness entries (Figure 8 and its Gödel counterpart in the database) and in the Infinitely Many Primes entry; it is one of the topological signatures identified in §4.3. Independence-style proofs in the same family — Kirby–Paris/Goodstein — resolve tension through merge topology instead (§6.1).
 
 These observations are grounded in exact figures from a small, manifest-documented corpus of eight proof graphs. They should be understood as findings from a systematic pilot rather than large-scale statistical claims. A larger corpus — developed through the community extension process described in §8 — would support stronger statistical inference.
 

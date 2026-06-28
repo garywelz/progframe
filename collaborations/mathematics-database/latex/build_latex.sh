@@ -16,11 +16,11 @@ MMDC_SCALE="${MMDC_SCALE:-3}"
 MMDC_WIDTH="${MMDC_WIDTH:-1400}"
 
 needs_figures() {
-  [[ ! -f figures/fig8.pdf ]] && return 0
-  [[ "$SOURCE" -nt figures/fig8.pdf ]] && return 0
-  [[ "$MERMAID_CONFIG" -nt figures/fig8.pdf ]] && return 0
-  [[ "$MERMAID_CSS" -nt figures/fig8.pdf ]] && return 0
-  [[ "$PALETTES" -nt figures/fig8.pdf ]] && return 0
+  [[ ! -f figures/fig10.pdf ]] && return 0
+  [[ "$SOURCE" -nt figures/fig10.pdf ]] && return 0
+  [[ "$MERMAID_CONFIG" -nt figures/fig10.pdf ]] && return 0
+  [[ "$MERMAID_CSS" -nt figures/fig10.pdf ]] && return 0
+  [[ "$PALETTES" -nt figures/fig10.pdf ]] && return 0
   [[ "${FORCE_FIGURES:-}" == "1" ]] && return 0
   return 1
 }

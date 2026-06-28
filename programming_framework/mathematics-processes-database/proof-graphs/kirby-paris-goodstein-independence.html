@@ -128,19 +128,25 @@
       <ul>
         <li><code>processType</code>: <code>proof_graph</code>, <code>frontier</code>: true</li>
         <li><code>algorithm_capsules</code>: 1 (Goodstein step)</li>
-        <li><code>nodes / edges</code>: 10 / 9</li>
+        <li><code>nodes / edges</code>: 11 / 14</li>
       </ul>
       <h2>Main graph</h2>
+      <p>Object-level termination (left) and meta-level independence (right) merge at the conclusion. The long edge from the central assertion to the Kirby–Paris inference marks the independence gap: the statement whose truth is established by the ordinal argument is the same statement PA cannot prove.</p>
 <pre class="mermaid">flowchart TD
   TG[&quot;Target: Goodstein theorem is independent of PA yet true in N&quot;] --&gt; HG[&quot;Given: Goodstein game on hereditary base-k numerals&quot;]
+  TG --&gt; PA[&quot;Assumption: Peano Arithmetic is the base formal system&quot;]
   HG --&gt; AG[&quot;Assertion: every Goodstein sequence reaches zero&quot;]
   AG --&gt; BG[&quot;Construction: hereditary base-k expansion at each stage&quot;]
+  HG --&gt; BG
   BG --&gt; SG[&quot;Algorithm capsule: reweight bases subtract one and rewrite&quot;]
   SG --&gt; OG[&quot;Construction: attach countable ordinal below epsilon zero to each term&quot;]
   OG --&gt; WG[&quot;Lemma: each Goodstein step strictly lowers the ordinal&quot;]
   WG --&gt; TG0[&quot;Assertion: well-founded descent forces termination in strong systems&quot;]
-  TG0 --&gt; MG[&quot;Inference: meta-level Kirby-Paris show this termination is not PA-provable&quot;]
-  MG --&gt; CG[&quot;Conclusion: independence of Goodstein from PA&quot;]</pre>
+  AG --&gt; MG[&quot;Inference: meta-level Kirby-Paris show this termination is not PA-provable&quot;]
+  PA --&gt; MG
+  TG0 --&gt; MG
+  TG0 --&gt; CG[&quot;Conclusion: independence of Goodstein from PA&quot;]
+  MG --&gt; CG</pre>
       <section class="proof-legend" aria-label="Proof graph color legend">
         <h2>Proof Graph Color Legend</h2>
         <div class="proof-legend-grid">
