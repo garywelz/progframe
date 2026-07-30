@@ -108,3 +108,6 @@ results/celloracle_grn_coefficients.pkl
 results/celloracle_gene_names.npy
 results/fig*.png
 
+# Cleanout staging (local-only, reversible buffer before eventual empty-pass)
+archive/
+
