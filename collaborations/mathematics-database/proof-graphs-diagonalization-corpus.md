@@ -1,11 +1,11 @@
-# Proof Graphs and Algorithm Capsules: A Corpus Study of Diagonalization Proofs from Cantor to Gödel to Goodstein
+# Proof Graphs and the Diagonalization Family: A Graph-Theoretic Representation of Mathematical Justification Structure
 
 **Gary Welz**
 Researcher, New Media Lab, CUNY Graduate Center
 Email: gwelz@gc.cuny.edu
 ORCID: https://orcid.org/0009-0005-7806-0892
 
-**Status:** Declined at desk review, *Journal of Logic and Computation*, June 2026 (genre fit) | Revising for *PLOS ONE* | Preprint: Zenodo DOI 10.5281/zenodo.20670491 (v2, June 12, 2026)
+**Status:** Declined at desk review, *Journal of Logic and Computation*, June 2026 (genre fit) | Revising for *PLOS ONE* | Retitled and grounded against prior diagonalization literature, August 2026 | Preprint: Zenodo DOI 10.5281/zenodo.20670491 (v2, June 12, 2026) — **note: this DOI predates the retitle; a new version should be deposited before submission**
 **Repository:** garywelz/progframe
 **Path:** collaborations/mathematics-database/proof-graphs-diagonalization-corpus.md
 
@@ -663,6 +663,8 @@ flowchart TD
 
 All three capsules have the same logical role: they construct an object or sentence whose properties generate the proof's central tension — contradiction and unprovability in Cantor and Gödel, termination and unprovability-in-PA in Goodstein. The proof graph representation makes this family resemblance visible and measurable. What the three entries share is the capsule waist; what distinguishes subtypes within the family is how tension resolves at the graph's downstream end — contradiction hub (Cantor, Gödel), merge into independence (Kirby–Paris). This layered signature is not accessible from prose descriptions of the three proofs, which present them as belonging to different mathematical domains — set theory, mathematical logic, and combinatorics respectively.
 
+This family resemblance has prior formal grounding outside the proof-graph literature, and the corpus finding should be positioned relative to it rather than presented as if the connection were previously unrecognized. Gaifman [16] traces a unified naming-and-diagonalization account under which Cantor's argument, Richard's paradox, and Gödel's incompleteness proof emerge as successive applications of the same self-referential naming mechanism, with Kleene's recursion theorem as a further instance. Lawvere [17] generalizes further: in any cartesian closed category, the absence of a point-surjective morphism from an object to its self-exponential forces exactly the kind of contradiction that Cantor's theorem, Russell's paradox, and Gödel's incompleteness theorem each instantiate as a special case. Neither account is stated in graph-theoretic terms, and neither addresses the Kirby–Paris/Goodstein result, which turns on well-founded ordinal descent rather than a fixed-point-style contradiction. What the proof graph representation contributes against this formal lineage is not the observation that these proofs are related — that has been established at increasing levels of generality since Lawvere's 1969 paper — but a common representational space in which the shared capsule-waist structure of the contradiction-forming members and the descent structure of the Goodstein-type argument become directly visible and measurable side by side, rather than argued abstractly at the level of category theory or naming systems.
+
 The Gödel Numbering algorithm — included in the corpus as a standalone algorithmic flowchart — serves as the explicit capsule twin to the First Incompleteness proof graph, making this the first algorithm/proof pair in the corpus where the same mathematical content appears in both categories. This pairing directly supports the claim in §1.2: placing proofs and algorithms in a common representational space reveals structural relationships invisible when the two object types are represented separately.
 
 **Scope note.** Gödel's second incompleteness theorem is represented in the current database only as an axiomatic dependency chart (Peano and Gödel sequence, Part 8). A dedicated proof graph for second incompleteness is deferred: it requires additional internal formalization of consistency statements and would exceed the validation burden of the first incompleteness pilot.
@@ -778,6 +780,10 @@ The broader argument of this paper is that formal structure is recoverable from 
 [14] K. Sveidqvist and contributors, *Mermaid* — diagram syntax and toolkit, https://www.mermaidjs.org/ (accessed May 2026).
 
 [15] JSON Schema Consortium, *JSON Schema: A Media Type for Describing JSON Documents*, Draft 2020-12 and specifications, https://json-schema.org/ (accessed May 2026).
+
+[16] H. Gaifman, "Naming and Diagonalization, from Cantor to Gödel to Kleene," *Logic Journal of the IGPL*, vol. 14, no. 5, pp. 709–728, 2006. DOI: 10.1093/jigpal/jzl006.
+
+[17] F. W. Lawvere, "Diagonal Arguments and Cartesian Closed Categories," in *Category Theory, Homology Theory and their Applications II*, Lecture Notes in Mathematics vol. 92, Springer, 1969. DOI: 10.1007/BFb0080769.
 
 ---
 
