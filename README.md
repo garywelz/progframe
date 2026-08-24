@@ -7,6 +7,7 @@
 | **Live Space (static app)** | [Hugging Face — programming_framework](https://huggingface.co/spaces/garywelz/programming_framework) |
 | **Source & tooling** | [GitHub — garywelz/progframe](https://github.com/garywelz/progframe) |
 | **Mathematics database (table + charts)** | [GCS — mathematics-database-table.html](https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/mathematics-processes-database/mathematics-database-table.html) |
+| **ATAP papers / engine** | [GitHub — garywelz/atap](https://github.com/garywelz/atap) — manuscripts at `collaborations/mathematics-database/` |
 | **Biology database (table + charts)** | [GCS — biology-database-table.html](https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/biology-processes-database/biology-database-table.html) |
 | **Biology theme collections** | [GCS — collections/index.html](https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/biology-processes-database/collections/index.html) |
 | **Chemistry database (table)** | [GCS — chemistry-database-table.html](https://storage.googleapis.com/regal-scholar-453620-r7-podcast-storage/chemistry-processes-database/chemistry-database-table.html) |

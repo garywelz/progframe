@@ -76,7 +76,7 @@ Single map of manuscripts and collaboration papers **in active use**, with stabl
 
 **Already aligned in `progframe` (May 2026):**
 
-- **Paper 6 abstract** — uses **Genome Logic Modelling Project** (UK); no remaining “Modeling” in GLMP name in [`mathematics-paper-draft.md`](https://github.com/garywelz/progframe/blob/main/collaborations/mathematics-database/mathematics-paper-draft.md).
+- **Paper 6 abstract** — uses **Genome Logic Modelling Project** (UK); no remaining “Modeling” in GLMP name in [`proof-graphs.md`](https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md).
 - **Paper 7** — scoped for Learned Publishing; no action from the recent cross-read beyond your submit/Zenodo workflow.
 
 ---
@@ -186,7 +186,7 @@ Single map of manuscripts and collaboration papers **in active use**, with stabl
 
 **Title:** *Algorithms, Axiomatic Theories, and Proofs as Graphs: A Unified Diagrammatic Representation of Mathematical Structure*  
 
-**Source of truth:** [collaborations/mathematics-database/mathematics-paper-draft.md](https://github.com/garywelz/progframe/blob/main/collaborations/mathematics-database/mathematics-paper-draft.md)  
+**Source of truth:** [collaborations/mathematics-database/proof-graphs.md](https://github.com/garywelz/atap/blob/main/collaborations/mathematics-database/proof-graphs.md)  
 
 **Venue:** *Journal of Logic and Computation* (primary); *PLOS ONE* — secondary framing noted in draft header  
 
