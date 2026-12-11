@@ -29,7 +29,7 @@ Single map of manuscripts and collaboration papers **in active use**, with stabl
 | Mathematics Database paper | [progframe](https://github.com/garywelz/progframe) | **Paper 6** — methods + corpus |
 | `program-overview.md` (this file) | [progframe](https://github.com/garywelz/progframe) | Cross-paper map |
 | GLMP Papers **1–5** (Welz & Krampis) | [glmp](https://github.com/garywelz/glmp) | Under `collaborations/krampis-virtual-cell/` |
-| Knowledge Engine vision paper | [copernicus-web](https://github.com/garywelz/copernicus-web) | **Paper 8** — vision / CopernicusAI |
+| Knowledge Engine vision paper | [copernicus-web](https://github.com/garywelz/copernicus-web) (private) | **Paper 8** — vision / CopernicusAI |
 
 ---
 
@@ -231,7 +231,7 @@ Single map of manuscripts and collaboration papers **in active use**, with stabl
 
 **Title:** *A Vision for AI-Powered Knowledge Engines: A Framework for Systematic Knowledge Discovery and Integration*  
 
-**Source of truth:** [papers/knowledge_engine_vision.md](https://github.com/garywelz/copernicus-web/blob/main/papers/knowledge_engine_vision.md)  
+**Source of truth:** [papers/knowledge_engine_vision.md](https://github.com/garywelz/copernicus-web/blob/main/papers/knowledge_engine_vision.md) (copernicus-web is private; the link opens only with access)  
 
 **Nature:** Vision / taxonomy; numbers in body date quickly — prefer capability framing unless refreshed monthly. HF entry point (verify current): https://huggingface.co/spaces/garywelz/copernicusai  
 
